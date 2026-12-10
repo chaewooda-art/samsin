@@ -13,6 +13,16 @@
 
 ## 구성
 - `index.html` — 단일 파일 완성본(약 0.9MB). React·Recharts와 미리 컴파일한 Tailwind CSS가 모두 내장돼 있어 파일을 더블클릭해도 열림. API 키 불필요.
-- `src/saju-app.jsx` — 앱 원본 소스 (React 컴포넌트, 할머니 이미지 base64 포함).
+- `src/saju-app.jsx` — 앱 원본 소스. 수정은 여기서 하고 빌드해서 `index.html`을 만든다.
+- `scripts/` — 빌드(`build.mjs`)와 동작 검증(`verify.mjs`).
+- `CLAUDE.md` — Claude Code용 작업 안내(구조·규칙·게시 방법).
+
+## 설치·실행
+```bash
+npm install
+npm run build              # index.html 생성
+npm run verify:install     # 처음 한 번
+npm run verify             # 입력→풀이→PDF 자동 검증
+```
 
 > 사주는 과학적 예측이 아닌 전통 해석 체계이며, 점수·지표·성향유형은 명식 구조에서 산출한 상대값입니다.

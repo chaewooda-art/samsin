@@ -720,7 +720,7 @@ function Header(){
   return (
     <div className="text-center mb-8 rise">
       <div className="font-disp text-3xl tracking-[.4em] glow" style={{color:GOLD2}}>삼신</div>
-      <div className="mt-2 text-xs tracking-[.3em]" style={{color:"#9a8a6e"}}>삼 신 할 머 니 의 사 주 풀 이</div>
+      <div className="mt-2 text-xs tracking-[.3em]" style={{color:"#9a8a6e"}}>2027 丁未年 · 새 해 운 세</div>
     </div>
   );
 }
@@ -757,7 +757,8 @@ function InputScreen({form,set,run}){
       {corner({bottom:8,left:8,borderBottom:`1.5px solid ${GOLD}`,borderLeft:`1.5px solid ${GOLD}`})}
       {corner({bottom:8,right:8,borderBottom:`1.5px solid ${GOLD}`,borderRight:`1.5px solid ${GOLD}`})}
 
-      <h2 className="font-disp text-2xl text-center" style={{color:WINE}}>사주 정보 입력</h2>
+      <div className="font-disp text-xs text-center tracking-[.3em] mb-1" style={{color:"#a8873f"}}>丁未年 · 붉은 양의 해</div>
+      <h2 className="font-disp text-2xl text-center" style={{color:WINE}}>2027 새해 운세</h2>
       <p className="text-xs text-center mb-5 mt-1" style={{color:"#9a7f5a"}}>정확한 풀이를 위해 정보를 정확히 넣어주세요. 삼신할머니가 받아드립니다.</p>
 
       <CF label="달력"><Seg val={form.cal} onPick={v=>set("cal",v)} opts={[{v:"solar",l:"양력"},{v:"lunar",l:"음력"}]}/></CF>

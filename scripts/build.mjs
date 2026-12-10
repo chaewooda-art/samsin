@@ -59,7 +59,7 @@ const blk = (js) => "<script>\n" + js.replace(/\n?\/\/# sourceMappingURL=\S+\s*$
 const html =
   '<!DOCTYPE html>\n<html lang="ko">\n<head>\n<meta charset="utf-8"/>\n' +
   '<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"/>\n' +
-  '<title>삼신 · 사주 풀이</title>\n<meta name="description" content="삼신할머니가 봐주는 사주 풀이"/>\n' +
+  '<title>2027 정미년 새해 운세 · 삼신</title>\n<meta name="description" content="삼신할머니가 봐주는 2027 정미년(붉은 양의 해) 새해 운세 · 사주 풀이"/>\n' +
   "<style>html,body{margin:0;background:#0c0a09;}#boot{position:fixed;inset:0;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;background:#0c0a09;color:#e3c878;font-family:serif;letter-spacing:.3em;z-index:9999;}#boot small{font-size:11px;color:#8a7a5e;letter-spacing:.05em;}</style>\n" +
   "<style>" + css + "</style>\n" +
   '</head>\n<body>\n<div id="root"></div>\n<div id="boot">삼 신 을 &nbsp; 깨 우 는 &nbsp; 중 …<small>잠시만 기다려 주세요</small></div>\n' +

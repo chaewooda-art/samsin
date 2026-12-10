@@ -573,20 +573,6 @@ ${lines.join("\n")}
 /* ════════════════ UI ════════════════ */
 const GOLD="#c9a24a", GOLD2="#e3c878", INK="#100d0b", INK2="#1a1613", PARCH="#e9e1cf";
 const CREAM="#f4ecdc", CREAM2="#e8dcc4", WINE="#7c1f2b", WINE2="#a02a37", INKTEXT="#3a2c22";
-// 할머니 목소리 (브라우저 내장 TTS · 한국어 여성 음성, 피치 낮춰 노년 톤)
-function speakGranny(text){
-  try{
-    const s=window.speechSynthesis; if(!s) return;
-    s.cancel();
-    const u=new SpeechSynthesisUtterance(text);
-    u.lang="ko-KR"; u.rate=0.88; u.pitch=0.72; u.volume=1;
-    const vs=s.getVoices()||[];
-    const v=vs.find(x=>/ko/i.test(x.lang)&&/(female|여|유나|heami|sora|nara|ji-?min|seo)/i.test(x.name)) || vs.find(x=>/ko/i.test(x.lang));
-    if(v) u.voice=v;
-    s.speak(u);
-  }catch(e){}
-}
-
 function Fonts(){
   return <style>{`
     @import url('https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Song+Myung&display=swap');
@@ -957,39 +943,6 @@ function Section({sec,locked}){
   );
 }
 
-function AISummary({data}){
-  const [state,setState]=useState("idle");
-  const [text,setText]=useState("");
-  const gen=async()=>{
-    setState("loading");
-    const p=data.pillars;
-    const facts=`일간 ${STEMS[p.day.stem]}(${STEMS_KR[p.day.stem]}${EL_KR[data.dEl]}), 명식 ${STEMS[p.year.stem]}${BRANCHES[p.year.branch]} ${STEMS[p.month.stem]}${BRANCHES[p.month.branch]} ${STEMS[p.day.stem]}${BRANCHES[p.day.branch]} ${p.hour?STEMS[p.hour.stem]+BRANCHES[p.hour.branch]:"(시간미상)"}, ${data.season}생, 격국 ${data.geok}, ${data.isStrong?"신강":"신약"}, 용신 ${data.yongsin.join("·")}${data.clashes.length?", "+data.clashes[0].ab+"충":""}, 강한 십신 ${Object.entries(data.grpN).sort((a,b)=>b[1]-a[1])[0][0]}, 약한 십신 ${Object.entries(data.grpN).sort((a,b)=>a[1]-b[1])[0][0]}, 최고 강점 ${[...data.scores].sort((x,y)=>y.v-x.v)[0].k}, 일주유형 ${data.type.name}, 성향유형 ${data.mbtiEst}${data.userMbti?`(실제 ${data.userMbti})`:""}.`;
-    try{
-      const r=await fetch("https://api.anthropic.com/v1/messages",{
-        method:"POST",headers:{"Content-Type":"application/json"},
-        body:JSON.stringify({model:"claude-sonnet-4-20250514",max_tokens:1000,
-          messages:[{role:"user",content:`너는 '삼신할머니'라는 인자한 노년의 점술가야. 아래 명식을 보고 '${data.input.name?(data.input.name.replace(/^[가-힣]/,'').length>=1?data.input.name.slice(1):data.input.name):"이 아이"}'에게 건네는 마지막 종합 총평을 써. 반드시 다정한 할머니 말투(예: ~란다, ~거라, ~지, ~게야, 오냐, 그래)로, 단호하되 끝까지 그 아이 편인 따뜻함으로. 이름을 부를 땐 성을 빼고 '○○아/야'처럼 불러. 두루뭉술 금지, 구체적으로. 한국어 280~360자, 한 문단. 미사여구보다 통찰. \n\n[명식]\n${facts}`}]})
-      });
-      const j=await r.json();
-      const t=(j.content||[]).filter(b=>b.type==="text").map(b=>b.text).join("\n").trim();
-      setText(t||"생성에 실패했어요. 잠시 후 다시 시도해 주세요."); setState("done");
-    }catch(e){ setText("AI 총평 생성 중 오류가 났어요. 네트워크를 확인해 주세요."); setState("done"); }
-  };
-  return (
-    <div className="rounded-2xl p-5 mt-6 seal" style={{background:"linear-gradient(160deg,rgba(40,32,20,.7),rgba(20,16,12,.7))",border:"1px solid #4a3c22"}}>
-      <div className="font-disp text-base mb-1" style={{color:GOLD2}}>✦ 삼신의 총평</div>
-      <p className="text-[11px] mb-3" style={{color:"#9a8a6e"}}>네 명식을 다 읽은 삼신할머니가 마지막으로 건네는 한마디.</p>
-      {state==="done" && <p className="text-sm leading-7 rise" style={{color:"#e6dcc6"}}>{text}</p>}
-      {state!=="done" && (
-        <button onClick={gen} disabled={state==="loading"} className="w-full rounded-xl py-3 font-disp tracking-widest"
-          style={{background:state==="loading"?"#3a3024":`linear-gradient(135deg,${GOLD2},#9a7a2a)`,color:state==="loading"?"#9a8a6e":INK}}>
-          {state==="loading"?"삼신이 천기를 읽는 중…":"삼신의 총평 듣기"}
-        </button>
-      )}
-    </div>
-  );
-}
-
 function ActDivider({roman,title}){
   return (
     <div className="text-center my-9">
@@ -1020,7 +973,7 @@ function Result({data,unlocked,setUnlocked,back}){
     {id:"a3", nav:"재물", roman:"第 三 章", title:"재물의 그릇", secs:S.slice(8,11), extra:"asset"},
     {id:"a4", nav:"인연", roman:"第 四 章", title:"인연과 사람", secs:S.slice(11,15)},
     {id:"a5", nav:"운세", roman:"第 五 章", title:"운의 흐름", secs:S.slice(15,20)},
-    {id:"a6", nav:"맺음", roman:"終 章", title:"당신에게", secs:S.slice(20,23), extra:"ai"},
+    {id:"a6", nav:"맺음", roman:"終 章", title:"당신에게", secs:S.slice(20,23)},
   ];
   const go=(id)=>{const el=document.getElementById(id); if(el)el.scrollIntoView({behavior:"smooth",block:"start"});};
 
